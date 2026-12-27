@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill-Repository by DataIntel</title>
+<meta name="description" content="Skill-Repository turns agent runs into reusable skills. We trained our SQL skill only on BIRD-Interact Lite and tested it on BIRD-Interact Full.">
+<meta property="og:title" content="Skill-Repository by DataIntel">
+<meta property="og:description" content="Explore a recorded SQL run and see how a skill trained only on BIRD-Interact Lite performed on BIRD-Interact Full.">
+<meta property="og:image" content="https://dataintel-whu.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dataintel-whu.github.io/">
+<meta name="theme-color" content="#0552c4">
+<link rel="icon" href="assets/favicon.svg?v=a456ca0c" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=e5641ffc">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero" id="top">
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><img src="assets/logo.svg?v=b306ba59" alt="DataIntel" width="146" height="22"><span>Skill-Repository</span></a>
+    <div class="links">
+      <a href="#skill">The skill</a>
+      <a href="#training">Training</a>
+      <a href="#results">Results</a>
+      <a href="#loop">The loop</a>
+      <a class="out" href="https://github.com/dataintel-whu">GitHub</a>
+    </div>
+  </nav>
+
+  <div class="lead">
+    <h1>Every run leaves a trail. The best ones become the road.</h1>
+    <div>
+      <p>Skill-Repository records what an agent does on each task, learns from where it went wrong, and writes the lesson into a skill the next run can follow.</p>
+      <a class="go" href="#skill">Follow a real run</a>
+    </div>
+  </div>
+
+  <figure class="map">
+    <svg id="map" role="img" aria-label="Many thin trails wander from one starting point. As training goes on they gather into one broad road with four stops: Settle, Explore, Review and Submit."></svg>
+    <figcaption>
+      <label for="train">Drag to train</label>
+      <input id="train" type="range" min="0" max="100" value="74" aria-describedby="mapnote">
+      <span id="mapnote">Illustration. Thin lines are runs, orange dots are runs that failed.</span>
+    </figcaption>
+  </figure>
+</header>
+
+<main id="main">
+
+<section class="band" id="skill">
+  <div class="wrap">
+    <div class="head">
+      <h2>A skill is a map, and the agent says where it is</h2>
+      <p>Each skill is a state machine with stages, steps and rules. The agent reports its stage and step with every action. If an answer is wrong, we can trace the mistake back to the decision that caused it.</p>
+    </div>
+
+    <div class="run">
+      <p class="ask"><span>Question from the user</span>&ldquo;Who looks the most like bots?&rdquo;</p>
+      <div class="lanes"><svg id="lanes" aria-hidden="true"></svg><div id="stops" role="group" aria-label="Actions of the run"></div></div>
+      <div class="panel" aria-live="polite">
+        <div class="where"><b id="p-stage"></b><span id="p-pos"></span></div>
+        <div class="what"><p id="p-purpose"></p><p id="p-reason"></p></div>
+        <div class="coins"><b id="p-coins"></b><span>coins left of 14</span></div>
+      </div>
+      <div class="controls">
+        <button id="prev" type="button">Back</button>
+        <button id="next" type="button">Next action</button>
+        <p>In this BIRD-Interact run, the agent reported its position and action at each step. We summarised its reasoning and omitted the SQL to protect the benchmark. The first submission passed.</p>
+      </div>
+    </div>
+
+    <div class="anatomy">
+      <div class="step">
+        <h3>Steps give the direction</h3>
+        <p>Followed in order, each with a test for when it is done.</p>
+        <blockquote>Trace one example row from eligibility through each calculation to its displayed form. Done when no result choice is silently assumed.</blockquote>
+        <cite>Settle result, step 5, shortened</cite>
+      </div>
+      <div class="rule">
+        <div class="diamond" aria-hidden="true"><svg viewBox="0 0 100 100"><rect x="17" y="17" width="66" height="66" rx="8" transform="rotate(45 50 50)" fill="#ffcb05" stroke="#17191d" stroke-width="3.5"/><path d="M33 66V48q0-13 13-13h15" fill="none" stroke="#17191d" stroke-width="9"/><path d="M58 23l17 12-17 12z" fill="#17191d"/></svg></div>
+        <div>
+          <h3>Rules wait for their moment</h3>
+          <p>Each one names its trigger, what to do, and why.</p>
+          <blockquote>When a formula names a rate or measure without defining it, ask how to calculate it. Never replace it with a nearby field.</blockquote>
+          <cite>Settle result, rule 7, shortened</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="training">
+  <div class="wrap">
+    <div class="head">
+      <h2>A new version has to get past the gate</h2>
+      <p>We trained the SQL skill using only BIRD-Interact Lite. The trainer reviews failed runs and rewrites the skill. It keeps a revision only if it beats the best version so far on held-out tasks. We used BIRD-Interact Full for testing.</p>
+    </div>
+    <div class="gates" id="gates"></div>
+    <p class="note">This example shows how the trainer selects a version. The bars show mean reward on a sample of BIRD-Interact tasks with DeepSeek V4.1 Flash, on a scale from 0 to 0.35.</p>
+  </div>
+</section>
+
+<section class="band sign" id="results">
+  <div class="wrap">
+    <h2>Trained on Lite, tested on Full</h2>
+    <div class="score">
+      <div class="big">
+        <b>54.15</b>
+        <p><strong>Normalised reward out of 100</strong> on BIRD-Interact Full in <span style="white-space:nowrap">a-Interact</span> mode. The agent has a limited budget to clarify the request, explore a live database and submit SQL.</p>
+      </div>
+      <div>
+        <dl>
+          <div><dt>First question solved</dt><dd>61.5%</dd></div>
+          <div><dt>Both questions solved</dt><dd>37.0%</dd></div>
+        </dl>
+        <p>We trained the skill only on BIRD-Interact Lite and tested it on BIRD-Interact Full. GPT-6.3 Astra played both the agent and the simulated user.</p>
+      </div>
+    </div>
+    <div class="compare">
+      <h3>DeepSeek V4.1 Flash with the original and trained skills</h3>
+      <p>In a separate comparison, mean reward rose by <strong>15.0 points</strong> out of 100 on a sample of BIRD-Interact tasks.</p>
+      <div class="row"><span>Original skill</span><i style="--w:34.4%"></i><b>34.4</b></div>
+      <div class="row on"><span>Trained skill</span><i style="--w:49.4%"></i><b>49.4</b></div>
+      <p class="note">We ran each skill once per task, so the size of the improvement may vary across runs.</p>
+    </div>
+    <p class="note">We measured the scores using our port of the BIRD-Interact environment. We submitted the Full result to the organisers for verification. Their review is pending.</p>
+  </div>
+</section>
+
+<section class="band blue" id="loop">
+  <div class="wrap two">
+    <div>
+      <h2>The trainer is a skill too</h2>
+      <p>Runs, training sessions and human guidance all enter one store of trajectories. That store feeds two loops.</p>
+      <h3>The inner loop writes better skills</h3>
+      <p>Good and bad runs are compared. What they share becomes the stages, and the point where a bad run turned off becomes a rule.</p>
+      <h3>The outer loop writes better trainers</h3>
+      <p>Repairing a skill is a task like any other, so it leaves a trail as well. Those trails shape the next trainer.</p>
+      <p class="aside">People choose the trainer and install each new skill.</p>
+    </div>
+    <svg class="round" viewBox="0 0 560 560" role="img" aria-label="A roundabout with four exits: Run, Record, Map and Train.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="4" refY="5" markerWidth="2.1" markerHeight="2.1" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+      <g fill="none" stroke="#fff" stroke-width="30">
+        <path d="M280 160V92" marker-end="url(#ah)"/><path d="M400 280H468" marker-end="url(#ah)"/><path d="M280 400V468" marker-end="url(#ah)"/><path d="M160 280H92" marker-end="url(#ah)"/>
+        <circle cx="280" cy="280" r="120"/>
+      </g>
+      <path d="M333.7 249A62 62 0 1 1 301.2 221.7" fill="none" stroke="#ffcb05" stroke-width="13"/>
+      <path d="M-2 -19L26 0L-2 19z" fill="#ffcb05" transform="translate(301.2 221.7) rotate(20)"/>
+      <circle id="car" cx="280" cy="160" r="9" fill="#ff5b1f"/>
+      <g fill="#fff" font-weight="800" font-size="30" text-anchor="middle">
+        <text x="280" y="40">Run</text><text x="280" y="540">Map</text>
+        <text x="500" y="222">Record</text><text x="58" y="222">Train</text>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="bench">
+  <div class="wrap">
+    <h2>One workbench for the whole trip</h2>
+    <ul class="kit">
+      <li><h3>Replay any run</h3><p>Open a trajectory and step through model output, tool calls and reported states.</p></li>
+      <li><h3>Plan a training run</h3><p>Pick a skill, a trainer, a dataset split and a gate. The plan is checked as you build it.</p></li>
+      <li><h3>Turn coaching into skills</h3><p>Guide an agent through a task once, and the session becomes a skill.</p></li>
+      <li><h3>Bring your own trainer</h3><p>A pairing code lets an outside agent, such as Claude Code or Codex, take over the training steps. Experimental.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand"><img src="assets/logo.svg?v=b306ba59" alt="DataIntel" width="146" height="22"><span>Skill-Repository</span></p>
+    <a href="https://github.com/dataintel-whu">github.com/dataintel-whu</a>
+    <a href="https://bird-interact.github.io/">About BIRD-Interact</a>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+<script src="assets/main.js?v=d446a00e"></script>
+</body>
+</html>
