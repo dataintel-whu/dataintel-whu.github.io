@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0552c4">
 <link rel="icon" href="assets/favicon.svg?v=a456ca0c" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/overpass.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=e5641ffc">
+<link rel="stylesheet" href="assets/style.css?v=40c46785">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -128,6 +128,26 @@
       <p class="note">We ran each skill once per task, so the size of the improvement may vary across runs.</p>
     </div>
     <p class="note">We measured the scores using our port of the BIRD-Interact environment. We submitted the Full result to the organisers for verification. Their review is pending.</p>
+  </div>
+</section>
+
+<section class="band" id="deepseek">
+  <div class="wrap">
+    <h2>An open-weight model, thinking briefly</h2>
+    <div class="score next">
+      <div class="big">
+        <b>53.00</b>
+        <p><strong>Normalised reward out of 100</strong> on BIRD-Interact Full in <span style="white-space:nowrap">a-Interact</span> mode, with DeepSeek V4.1 Flash as the agent at <strong>low</strong> reasoning effort.</p>
+      </div>
+      <div>
+        <dl>
+          <div><dt>First question solved</dt><dd>59.5%</dd></div>
+          <div><dt>Both questions solved</dt><dd>37.8%</dd></div>
+        </dl>
+        <p>This run used a newer skill, separate from the one above. It asks the user to describe the finished result before offering any guess, then checks every sentence of the answer against the SQL. The same model at medium effort played the simulated user.</p>
+      </div>
+    </div>
+    <p class="note">We measured this score using our port of the BIRD-Interact environment, with one run per task. The organisers have not verified it yet.</p>
   </div>
 </section>
 
